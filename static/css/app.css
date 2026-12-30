@@ -437,6 +437,7 @@ input.color-opcion:focus-visible { outline: 3px solid var(--azul); outline-offse
   .oculto-celular { display: none !important; }
 
   /* Barra de abajo */
+  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   .barra-abajo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: rgba(255, 255, 254, .94);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--borde); box-shadow: 0 -8px 24px rgba(38, 48, 42, .06); }

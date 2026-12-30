@@ -69,6 +69,13 @@
       if (falla) { otraVez("cambiar-" + falla); return; }
       dato("clave", f.password1.value);
       otraVez("cuenta-guardada");
+    },
+    eliminar: function (f) {
+      if (f.password.value !== clave()) { otraVez("eliminar-mal"); return; }
+      dato("sesion", null);
+      dato("nino", null);
+      dato("clave", null); // como si recepción le volviera a dar acceso: entra con la del principio
+      otraVez("index-eliminada");
     }
   };
   window.addEventListener("submit", function (e) {
@@ -97,7 +104,7 @@
 
     var usuario = document.getElementById("id_usuario"), contrasena = document.getElementById("id_password");
     if (usuario) usuario.value = dato("escrito") || CORREO;
-    if (contrasena && !dato("escrito")) contrasena.value = clave();
+    if (usuario && contrasena && !dato("escrito")) contrasena.value = clave(); // al entrar; para eliminar su cuenta sí la escribe
     if (contrasena) dato("escrito", null);
   }
   document.addEventListener("DOMContentLoaded", preparar);

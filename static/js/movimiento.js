@@ -51,6 +51,12 @@
     onda.animate([{ transform: "scale(0)", opacity: 1 }, { transform: "scale(1)", opacity: 0 }], { duration: 600, easing: "cubic-bezier(.2,.7,.3,1)" })
       .finished.catch(function () {}).then(function () { marco.remove(); });
   }, { passive: true });
+  document.addEventListener("click", function (e) { // lo que se abre ahí mismo se ve completo, sin quedar debajo del menú
+    var parte = e.target.closest && e.target.closest("summary") && e.target.closest("details");
+    if (parte) requestAnimationFrame(function () {
+      if (parte.open) parte.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  });
   document.addEventListener("touchstart", function () {}, { passive: true }); // en iPhone, sin esto no se ve el botón hundido
 
   function prepara(dePaso) {

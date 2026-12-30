@@ -73,6 +73,11 @@
     else if (cosa.closest(".pestanas")) suena("der"); // las secciones de la ficha, en el celular
   }, true);
 
+  addEventListener("click", function (e) { // lo que se abre y se cierra ahí mismo
+    var abre = e.target.closest && e.target.closest("summary");
+    if (abre) suena(abre.parentNode.open ? "no" : "si");
+  }, true);
+
   function noticia() { // lo que se guardó, o por qué no
     if (document.querySelector(".errorlist, [data-recien=error]")) return "mal";
     return document.querySelector("[data-recien=success]") ? "bien" : "";
