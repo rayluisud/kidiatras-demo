@@ -1,5 +1,6 @@
 // Lo que el estilo solo no puede: que las ondas no brinquen al cambiar de pantalla, la onda que sale del dedo, la Kidicard que sigue al
 // mouse y las cifras que suben en el portal. Se carga en <head>, antes de pintar. Si no corre, todo funciona igual (static/css/movimiento.css).
+// Las pantallas que siguen llegan sin recargar (static/js/pantallas.js): se preparan igual que la primera.
 (function () {
   var raiz = document.documentElement, EN = document.currentScript.dataset.en;
   function dato(cual, valor) {
@@ -10,12 +11,15 @@
     return null;
   }
 
-  // Las ondas y el bebé van con la hora: cada pantalla los toma donde iban (1560 s: ahí todos completan sus vueltas).
-  raiz.style.setProperty("--reloj", -(Date.now() / 1000 % 1560).toFixed(2) + "s");
   // La entrada completa se ve al llegar; de ahí en adelante, de una pantalla a otra solo entra lo que cambió.
-  var dePaso = dato("donde") === EN;
-  if (dePaso) raiz.classList.add("de-paso");
-  dato("donde", EN);
+  function llega(en, dePaso) {
+    // Las ondas y el bebé van con la hora: cada pantalla los toma donde iban (1560 s: ahí todos completan sus vueltas).
+    raiz.style.setProperty("--reloj", -(Date.now() / 1000 % 1560).toFixed(2) + "s");
+    raiz.classList.toggle("de-paso", dePaso);
+    dato("donde", en);
+  }
+  var alCargar = dato("donde") === EN;
+  llega(EN, alCargar);
   addEventListener("pageswap", function () { raiz.classList.toggle("lejos", scrollY > 40); });
   addEventListener("pagereveal", function (e) {
     raiz.classList.remove("lejos");
@@ -24,19 +28,15 @@
     if (scrollY > 40) raiz.classList.add("lejos"); // al regresar a donde iba
     e.viewTransition.finished.finally(function () { raiz.classList.remove("lejos"); });
   });
-  document.addEventListener("DOMContentLoaded", function () {
-    [".lateral", ".barra-abajo"].forEach(function (menu) {
-      var activa = document.querySelector(menu + " .activa"), cual = activa ? activa.textContent.trim() : "";
-      if (activa && dato(menu) === cual) activa.classList.add("quieta");
-      dato(menu, cual);
-    });
+  document.addEventListener("DOMContentLoaded", function () { prepara(alCargar); });
+  document.addEventListener("pantalla:nueva", function (e) {
+    llega(e.detail.en, e.detail.mismo);
+    prepara(e.detail.mismo);
   });
 
   var SE_TOCA = "button, .boton, a.opcion, a.acceso, a.dato, .nino, .hermanitos a, a.fila, .filtro-chips a, .lista-avisos a, .fab, a.pestana";
-  if (!Element.prototype.animate) return;
-
   document.addEventListener("pointerdown", function (e) {
-    var cosa = e.button === 0 && e.target.closest && e.target.closest(SE_TOCA);
+    var cosa = Element.prototype.animate && e.button === 0 && e.target.closest && e.target.closest(SE_TOCA);
     if (!cosa || cosa.disabled || cosa.matches(".plegar")) return;
     if (cosa.matches(".pestana")) cosa = cosa.querySelector(".pildora");
     if (getComputedStyle(cosa).position === "static") cosa.style.position = "relative";
@@ -53,7 +53,12 @@
   }, { passive: true });
   document.addEventListener("touchstart", function () {}, { passive: true }); // en iPhone, sin esto no se ve el botón hundido
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function prepara(dePaso) {
+    [".lateral", ".barra-abajo"].forEach(function (menu) {
+      var activa = document.querySelector(menu + " .activa"), cual = activa ? activa.textContent.trim() : "";
+      if (activa && dato(menu) === cual) activa.classList.add("quieta");
+      dato(menu, cual);
+    });
     document.querySelectorAll(".voltear").forEach(function (tarjeta) {
       tarjeta.classList.add("recien");
       tarjeta.addEventListener("change", function () { tarjeta.classList.remove("recien"); });
@@ -84,5 +89,5 @@
       requestAnimationFrame(paso);
       setTimeout(function () { nodo.data = final; }, 1200); // por si la pantalla estaba apagada
     });
-  });
+  }
 })();

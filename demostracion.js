@@ -13,25 +13,24 @@
     return "";
   }
   function clave() { return dato("clave") || INICIAL; }
-  function ir(a) { location.href = a + ".html"; }
-  function otraVez(a) { location.replace(a + ".html"); } // la misma pantalla, con su aviso
+  function ir(a) { if (window.abrePantalla) abrePantalla(a + ".html"); else location.href = a + ".html"; } // static/js/pantallas.js
+  function otraVez(a) { if (window.abrePantalla) abrePantalla(a + ".html", { reemplaza: true }); else location.replace(a + ".html"); } // la misma, con su aviso
 
   // ---------- Quién puede ver cada pantalla ----------
-  function puerta() {
-    var pide = pagina.dataset.pide;
+  function puerta(pide) {
     if (pide === "sesion" && !dato("sesion")) otraVez("index");
     else if (pide === "enlace" && !dato("enlace")) otraVez("olvide");
     else if (pide === "nadie" && dato("sesion")) otraVez("ninos");
     else return true;
     return false;
   }
-  if (!puerta()) { pagina.style.visibility = "hidden"; return; }
+  if (!puerta(pagina.dataset.pide)) { pagina.style.visibility = "hidden"; return; }
   window.addEventListener("pageshow", function (e) { // al regresar con «Atrás»
     if (!e.persisted) return;
-    puerta();
+    puerta(pagina.dataset.pide);
     document.querySelectorAll("form.enviando").forEach(function (f) { f.classList.remove("enviando"); delete f.dataset.enviando; });
   });
-  if (pagina.dataset.nino) dato("nino", pagina.dataset.nino);
+  document.addEventListener("pantalla:antes", function (e) { if (!puerta(e.detail.datos.pide)) e.preventDefault(); });
 
   // ---------- Lo que contesta ----------
   function abrir() { dato("sesion", "1"); dato("enlace", null); dato("escrito", null); }
@@ -86,20 +85,23 @@
   }, true);
 
   // ---------- Al abrir cada pantalla ----------
-  document.addEventListener("DOMContentLoaded", function () {
+  function preparar() {
+    if (pagina.dataset.nino) dato("nino", pagina.dataset.nino);
     var nino = dato("nino");
     if (nino && !pagina.dataset.nino) { // el menú sigue en el niño que se vio al último
       document.querySelectorAll(".lateral a, .barra-abajo a").forEach(function (a) {
         a.setAttribute("href", a.getAttribute("href").replace(/^(membresia|kidicard|saldo)-\w+/, "$1-" + nino));
       });
     }
-    if (pagina.dataset.base) history.replaceState(null, "", pagina.dataset.base + ".html"); // el aviso sale una sola vez
+    if (pagina.dataset.base) history.replaceState(history.state, "", pagina.dataset.base + ".html"); // el aviso sale una sola vez
 
     var usuario = document.getElementById("id_usuario"), contrasena = document.getElementById("id_password");
     if (usuario) usuario.value = dato("escrito") || CORREO;
     if (contrasena && !dato("escrito")) contrasena.value = clave();
     if (contrasena) dato("escrito", null);
-  });
+  }
+  document.addEventListener("DOMContentLoaded", preparar);
+  document.addEventListener("pantalla:nueva", preparar);
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sin-internet.js").catch(function () {}); // sin él, solo pide internet
 })();

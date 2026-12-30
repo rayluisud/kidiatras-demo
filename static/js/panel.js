@@ -32,7 +32,7 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function preparar() {
     var boton = document.getElementById("plegar");
     if (!boton) return;
     aplicar(boton, raiz.classList.contains("panel-plegado"));
@@ -43,7 +43,9 @@
     });
     // La animación solo al usar el botón, no cada vez que se abre una página.
     requestAnimationFrame(function () { requestAnimationFrame(function () { raiz.classList.add("panel-listo"); }); });
-  });
+  }
+  document.addEventListener("DOMContentLoaded", preparar);
+  document.addEventListener("pantalla:nueva", preparar); // static/js/pantallas.js
 })();
 
 // Al enviar un formulario se bloquea el segundo clic y el botón lo muestra. Si el navegador no corre esto,
@@ -73,11 +75,13 @@
     if (pagina && pagina.body) marco.style.height = pagina.documentElement.offsetHeight + "px";
   }
   function ajustarTodos() { document.querySelectorAll("iframe[data-correo]").forEach(ajustar); }
-  document.addEventListener("DOMContentLoaded", function () {
+  function preparar() {
     document.querySelectorAll("iframe[data-correo]").forEach(function (marco) {
       marco.addEventListener("load", function () { ajustar(marco); });
       ajustar(marco);
     });
-  });
+  }
+  document.addEventListener("DOMContentLoaded", preparar);
+  document.addEventListener("pantalla:nueva", preparar);
   window.addEventListener("resize", ajustarTodos);
 })();
