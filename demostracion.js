@@ -26,7 +26,11 @@
     return false;
   }
   if (!puerta()) { pagina.style.visibility = "hidden"; return; }
-  window.addEventListener("pageshow", function (e) { if (e.persisted) puerta(); }); // «Atrás» después de salir
+  window.addEventListener("pageshow", function (e) { // al regresar con «Atrás»
+    if (!e.persisted) return;
+    puerta();
+    document.querySelectorAll("form.enviando").forEach(function (f) { f.classList.remove("enviando"); delete f.dataset.enviando; });
+  });
   if (pagina.dataset.nino) dato("nino", pagina.dataset.nino);
 
   // ---------- Lo que contesta ----------
@@ -69,8 +73,12 @@
     }
   };
   window.addEventListener("submit", function (e) {
+    var forma = e.target;
     e.preventDefault();
-    CONTESTA[e.target.dataset.hace](e.target);
+    if (forma.dataset.enviando) return;
+    forma.dataset.enviando = "1";
+    forma.classList.add("enviando");
+    setTimeout(function () { CONTESTA[forma.dataset.hace](forma); }, forma.dataset.hace === "salir" ? 0 : 420); // lo que tarda en contestar
   }, true);
   document.addEventListener("click", function (e) {
     var enlace = e.target.closest && e.target.closest("a[data-abre]"); // el botón del correo

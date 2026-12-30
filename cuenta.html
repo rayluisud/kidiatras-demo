@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="static/css/movimiento.css">
   <link rel="stylesheet" href="static/css/portal.css">
     <script src="static/js/panel.js"></script>
-  <script src="static/js/movimiento.js" defer></script>
+  <script src="static/js/movimiento.js" data-en="dentro"></script>
   <link rel="stylesheet" href="demostracion.css">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Kidiatras">
@@ -32,7 +32,7 @@
         <a class="opcion" href="kidicard-ximena.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#kidicard"></use></svg><span class="rotulo">Kidicard</span></a>
         <a class="opcion" href="saldo-ximena.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#billete"></use></svg><span class="rotulo">Mi saldo</span></a>
         <a class="opcion" href="avisos.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#avisos"></use></svg><span class="rotulo">Avisos</span></a>
-        <a class="opcion activa" href="cuenta.html" aria-current="page"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#usuarios"></use></svg><span class="rotulo">Mi cuenta</span></a>
+        <a class="opcion activa" href="cuenta.html" aria-current="page"><i class="fondo"></i><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#usuarios"></use></svg><span class="rotulo">Mi cuenta</span></a>
         <div class="pie">
       <div class="persona"><span class="avatar">P</span><div><strong>Paula</strong><small>Paz</small></div></div>
       <form method="post" data-hace="salir"><button class="opcion opcion-boton" type="submit"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#salir"></use></svg><span class="rotulo">Salir</span></button></form>
@@ -44,19 +44,21 @@
           </header>
     <main>
                   <h1 class="titulo-suelto">Mi cuenta</h1>
-<div class="tarjeta angosta">
-  <h2>Paula Paz</h2>
+<div class="mi-cuenta">
+<div class="tarjeta">
+  <div class="quien-soy"><span class="avatar">P</span><h2>Paula Paz</h2></div>
   <dl class="datos">
     <dt>Entras con</dt><dd>paula@gmail.com</dd>
     <dt>Teléfono</dt><dd>229 555 0115</dd>      </dl>
   <p class="tenue">¿Cambió algo? Avisa en recepción: ahí se actualizan tus datos.</p>
 </div>
-<div class="tarjeta angosta">
+<div class="tarjeta">
   <h2>Contraseña</h2>
   <p class="tenue">Al cambiarla se cierra tu sesión en los demás equipos y en la app.</p>
   <a class="boton secundario sin-margen" href="cambiar.html">Cambiar contraseña</a>
 </div>
-<form method="post" data-hace="salir" class="solo-celular"><button type="submit" class="secundario"><svg class="icono chico" aria-hidden="true"><use href="static/img/iconos.svg#salir"></use></svg>Salir</button></form>
+</div>
+<form method="post" data-hace="salir" class="solo-celular salir-ancho"><button type="submit" class="secundario"><svg class="icono chico" aria-hidden="true"><use href="static/img/iconos.svg#salir"></use></svg>Salir</button></form>
     </main>
   </div>
 </div>
@@ -65,7 +67,7 @@
               <a class="pestana" href="kidicard-ximena.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#kidicard"></use></svg></span><span class="pestana-rotulo">Kidicard</span></a>
           <a class="pestana" href="saldo-ximena.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#billete"></use></svg></span><span class="pestana-rotulo">Mi saldo</span></a>
           <a class="pestana" href="avisos.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#avisos"></use></svg></span><span class="pestana-rotulo">Avisos</span></a>
-          <a class="pestana activa" href="cuenta.html" aria-current="page"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#usuarios"></use></svg></span><span class="pestana-rotulo">Mi cuenta</span></a>
+          <a class="pestana activa" href="cuenta.html" aria-current="page"><span class="pildora"><i class="fondo"></i><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#usuarios"></use></svg></span><span class="pestana-rotulo">Mi cuenta</span></a>
     </nav>
 <script src="fechas.js"></script>
 </body>

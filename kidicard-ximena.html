@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="static/css/portal.css">
     <script src="static/js/kidicard.js" defer></script>
   <script src="static/js/panel.js"></script>
-  <script src="static/js/movimiento.js" defer></script>
+  <script src="static/js/movimiento.js" data-en="dentro"></script>
   <link rel="stylesheet" href="demostracion.css">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Kidiatras">
@@ -30,7 +30,7 @@
     <a class="logo" href="ninos.html"><img src="static/img/logo-kidiatras-corto.png" alt="Kidiatras" width="326" height="195"></a>
         <a class="opcion" href="ninos.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#pacientes"></use></svg><span class="rotulo">Mis niños</span></a>
         <a class="opcion" href="membresia-ximena.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#consultas"></use></svg><span class="rotulo">Membresía</span></a>
-        <a class="opcion activa" href="kidicard-ximena.html" aria-current="page"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#kidicard"></use></svg><span class="rotulo">Kidicard</span></a>
+        <a class="opcion activa" href="kidicard-ximena.html" aria-current="page"><i class="fondo"></i><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#kidicard"></use></svg><span class="rotulo">Kidicard</span></a>
         <a class="opcion" href="saldo-ximena.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#billete"></use></svg><span class="rotulo">Mi saldo</span></a>
         <a class="opcion" href="avisos.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#avisos"></use></svg><span class="rotulo">Avisos</span></a>
         <a class="opcion" href="cuenta.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#usuarios"></use></svg><span class="rotulo">Mi cuenta</span></a>
@@ -79,7 +79,7 @@
 </div>
 <p class="voltear-pista"><svg class="icono chico" aria-hidden="true"><use href="static/img/iconos.svg#voltear"></use></svg><span class="de-frente">Toca la tarjeta para ver el código</span><span class="de-vuelta">Tócala otra vez para ver el frente</span></p>
   <p class="tenue nota-brillo">Al mostrarla, sube el brillo de tu pantalla. Si el lector no la lee, da el folio <span class="junto">KDT-000041</span>.</p>
-  <button type="button" id="guardar-kidicard" class="guardar" data-archivo="Kidicard Ximena.png"><svg class="icono chico" aria-hidden="true"><use href="static/img/iconos.svg#descargar"></use></svg><span>Guardar en mi celular</span></button>
+  <button type="button" id="guardar-kidicard" class="guardar" data-archivo="Kidicard Ximena.png"><svg class="icono chico" aria-hidden="true"><use href="static/img/iconos.svg#descargar"></use></svg><span><span class="en-celular">Guardar en mi celular</span><span class="en-computadora">Guardar en mi computadora</span></span></button>
   <p class="tenue centrado">Se guarda como imagen, con sus dos lados. Así la ves aunque no tengas internet.</p>
 </div>
 <div class="aparte" aria-hidden="true"><div class="kc kc-naranja">
@@ -108,7 +108,7 @@
 </div>
 <nav class="barra-abajo" aria-label="Menú">
         <a class="pestana" href="ninos.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#pacientes"></use></svg></span><span class="pestana-rotulo">Mis niños</span></a>
-              <a class="pestana activa" href="kidicard-ximena.html" aria-current="page"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#kidicard"></use></svg></span><span class="pestana-rotulo">Kidicard</span></a>
+              <a class="pestana activa" href="kidicard-ximena.html" aria-current="page"><span class="pildora"><i class="fondo"></i><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#kidicard"></use></svg></span><span class="pestana-rotulo">Kidicard</span></a>
           <a class="pestana" href="saldo-ximena.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#billete"></use></svg></span><span class="pestana-rotulo">Mi saldo</span></a>
           <a class="pestana" href="avisos.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#avisos"></use></svg></span><span class="pestana-rotulo">Avisos</span></a>
           <a class="pestana" href="cuenta.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#usuarios"></use></svg></span><span class="pestana-rotulo">Mi cuenta</span></a>

@@ -1,6 +1,37 @@
-// Lo que el estilo solo no puede: la onda que sale del dedo, la Kidicard que sigue al mouse y las cifras que suben en el portal.
-// Si no corre, todo funciona igual (static/css/movimiento.css).
+// Lo que el estilo solo no puede: que las ondas no brinquen al cambiar de pantalla, la onda que sale del dedo, la Kidicard que sigue al
+// mouse y las cifras que suben en el portal. Se carga en <head>, antes de pintar. Si no corre, todo funciona igual (static/css/movimiento.css).
 (function () {
+  var raiz = document.documentElement, EN = document.currentScript.dataset.en;
+  function dato(cual, valor) {
+    try {
+      if (valor === undefined) return sessionStorage.getItem("kd-" + cual);
+      sessionStorage.setItem("kd-" + cual, valor);
+    } catch (e) { /* navegador sin almacenamiento */ }
+    return null;
+  }
+
+  // Las ondas y el bebé van con la hora: cada pantalla los toma donde iban (1560 s: ahí todos completan sus vueltas).
+  raiz.style.setProperty("--reloj", -(Date.now() / 1000 % 1560).toFixed(2) + "s");
+  // La entrada completa se ve al llegar; de ahí en adelante, de una pantalla a otra solo entra lo que cambió.
+  var dePaso = dato("donde") === EN;
+  if (dePaso) raiz.classList.add("de-paso");
+  dato("donde", EN);
+  addEventListener("pageswap", function () { raiz.classList.toggle("lejos", scrollY > 40); });
+  addEventListener("pagereveal", function (e) {
+    raiz.classList.remove("lejos");
+    if (!e.viewTransition) return;
+    raiz.classList.add("vt");
+    if (scrollY > 40) raiz.classList.add("lejos"); // al regresar a donde iba
+    e.viewTransition.finished.finally(function () { raiz.classList.remove("lejos"); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    [".lateral", ".barra-abajo"].forEach(function (menu) {
+      var activa = document.querySelector(menu + " .activa"), cual = activa ? activa.textContent.trim() : "";
+      if (activa && dato(menu) === cual) activa.classList.add("quieta");
+      dato(menu, cual);
+    });
+  });
+
   var SE_TOCA = "button, .boton, a.opcion, a.acceso, a.dato, .nino, .hermanitos a, a.fila, .filtro-chips a, .lista-avisos a, .fab, a.pestana";
   if (!Element.prototype.animate) return;
 
@@ -39,6 +70,7 @@
     });
 
     // Solo con los papás: en el sistema las cifras de dinero se ven de una vez, para que nadie lea una a medias.
+    if (dePaso) return; // y solo al llegar
     document.querySelectorAll(".portal .dato .valor, .portal .nino-datos b").forEach(function (cifra) {
       var nodo = cifra.firstChild, partes = nodo && nodo.nodeType === 3 && /^(\s*[−-]?\$?)([\d,]+)((?:\.\d+)?)(?!\d*\/)([\s\S]*)$/.exec(nodo.data);
       var final = nodo && nodo.data, hasta = partes && parseInt(partes[2].replace(/,/g, ""), 10), empezo;

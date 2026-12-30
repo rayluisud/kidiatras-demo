@@ -3,19 +3,32 @@
    No se apaga con «reducir movimiento» del equipo: con eso puesto en Windows no se vería nada de esto. Por eso todo es corto y de pocos puntos. */
 :root { --resorte: cubic-bezier(.34, 1.56, .64, 1); --suave: cubic-bezier(.2, .8, .2, 1); }
 
-/* ---------- De una pantalla a otra: el menú se queda quieto y lo verde se desliza a la opción nueva (el permiso para hacerlo va dentro de cada página: EncabezadosSeguros) ---------- */
+/* ---------- De una pantalla a otra (el permiso para hacerlo va dentro de cada página: EncabezadosSeguros) ----------
+   Lo que está en las dos pantallas no se va ni vuelve a entrar: el menú, la franja verde, el bebé y el logo se quedan o se deslizan a su lugar nuevo.
+   Lo demás de la pantalla de antes se desvanece primero y luego aparece lo nuevo: nunca se ven dos textos encimados. */
 .lateral { view-transition-name: lateral; }
-.lateral .opcion.activa { view-transition-name: opcion-activa; }
-/* La pantalla de antes se desvanece encima de la nueva (así nunca queda en blanco); de lo demás se ve de una vez lo nuevo. */
-::view-transition-group(*) { animation-duration: .34s; animation-timing-function: var(--suave); }
-::view-transition-old(*) { display: none; }
-::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
-::view-transition-old(root) { display: block; z-index: 1; mix-blend-mode: normal; animation: kd-sale .16s ease both; }
-@keyframes kd-sale { to { opacity: 0; } }
+.lateral .fondo { view-transition-name: opcion-activa; }
+.portal .encabezado { view-transition-name: franja; }
+.portal .encabezado .kd-heroe, .entrada-heroe { view-transition-name: heroe; }
+.hermanitos { view-transition-name: hermanitos; }
+.caja-entrada .logo { view-transition-name: logo; }
+.caja-entrada > .tarjeta { view-transition-name: ficha; }
 @media (max-width: 900px) {
   .barra-abajo { view-transition-name: barra; }
-  .pestana.activa .pildora { view-transition-name: pildora; }
+  .barra-abajo .fondo { view-transition-name: pildora; }
 }
+.lejos :is(.encabezado, .kd-heroe, .hermanitos, .logo, .tarjeta) { view-transition-name: none; } /* con la pantalla recorrida hacia abajo no se deslizan: llegarían volando */
+::view-transition-group(*) { animation-duration: .36s; animation-timing-function: var(--suave); }
+::view-transition-group(opcion-activa), ::view-transition-group(pildora) { mix-blend-mode: darken; } /* pasa por detrás de los dibujos, con su mismo verde */
+::view-transition-group(heroe) { z-index: 1; } /* siempre delante de la franja */
+::view-transition-group(barra), ::view-transition-group(pildora) { z-index: 2; }
+::view-transition-old(*) { display: none; }
+::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { display: block; z-index: 1; mix-blend-mode: normal; animation: kd-sale .1s ease-out both; }
+::view-transition-old(*):only-child { display: block; animation: kd-sale .1s ease-out both; }
+::view-transition-new(*):only-child { animation: kd-entra .26s ease .07s both; }
+@keyframes kd-sale { to { opacity: 0; } }
+@keyframes kd-entra { from { opacity: 0; } }
 
 /* ---------- Al aparecer: una cosa tras otra ---------- */
 @keyframes kd-sube { from { opacity: 0; transform: translateY(16px); } }
@@ -24,32 +37,42 @@
 @keyframes kd-pop { from { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.15); } }
 @keyframes kd-crece { from { opacity: 0; transform: scale(.6); } } /* sin pasarse: una cifra larga no cabría */
 @keyframes kd-brinca { 40% { transform: scale(1.3) rotate(-8deg); } 70% { transform: scale(.94); } }
-@keyframes kd-llega { from { opacity: 0; transform: translate(46px, 26px) rotate(12deg) scale(.7); } }
+@keyframes kd-llega { from { opacity: 0; translate: 46px 26px; rotate: 12deg; scale: .7; } } /* aparte de «transform», que lo mece */
 @keyframes kd-llena { from { width: 0; } }
 
 :nth-child(2) { --i: 1; } :nth-child(3) { --i: 2; } :nth-child(4) { --i: 3; } :nth-child(5) { --i: 4; } :nth-child(6) { --i: 5; }
 :nth-child(7) { --i: 6; } :nth-child(8) { --i: 7; } :nth-child(n + 9) { --i: 8; } :nth-child(1) { --i: 0; }
 
-.tarjeta, .dato, .acceso, .nino, .tabla, .buscador, .aviso, .lista-avisos a, .filtro-chips a, .hermanitos a, .pestanas {
-  animation: kd-sube .42s var(--suave) calc(var(--i, 0) * 40ms) backwards; }
-.linea li, .lista-movil > li, tbody tr:nth-child(-n + 14) { animation: kd-lado .36s var(--suave) calc(60ms + var(--i, 0) * 28ms) backwards; }
-.encabezado { animation: kd-baja .4s var(--suave) backwards; }
-.titulo-suelto { animation: kd-lado .45s var(--suave) backwards; }
+.tarjeta, .dato, .acceso, .nino, .tabla, .buscador, .aviso, .lista-avisos a, .filtro-chips a, .hermanitos a, .pestanas, .recientes-titulo {
+  animation: kd-sube .42s var(--suave) calc(var(--t0, 0ms) + var(--i, 0) * 40ms) backwards; }
+.linea li, .lista-movil > li, tbody tr:nth-child(-n + 14) { animation: kd-lado .36s var(--suave) calc(var(--t0, 0ms) + 60ms + var(--i, 0) * 28ms) backwards; }
+.encabezado { animation: kd-baja .4s var(--suave) var(--t0, 0ms) backwards; }
+.titulo-suelto { animation: kd-lado .45s var(--suave) var(--t0, 0ms) backwards; }
 .caja-entrada .logo { animation: kd-pop .6s var(--resorte) backwards; }
-.kd-heroe { animation: kd-llega .7s var(--resorte) .12s backwards, kd-flota 3s ease-in-out .82s infinite; }
-progress::-webkit-progress-value { animation: kd-llena .9s var(--suave) .25s backwards; }
-progress::-moz-progress-bar { animation: kd-llena .9s var(--suave) .25s backwards; }
+.kd-heroe { animation: kd-llega .7s var(--resorte) .12s backwards, kd-flota 3s ease-in-out var(--reloj, 0s) infinite; }
+progress::-webkit-progress-value { animation: kd-llena .7s var(--suave) .12s backwards; }
+progress::-moz-progress-bar { animation: kd-llena .7s var(--suave) .12s backwards; }
 .dato .valor { animation: kd-crece .45s var(--suave) calc(40ms + var(--i, 0) * 40ms) backwards; transform-origin: 0 60%; }
 .inicial, .burbuja, .persona .avatar { animation: kd-pop .5s var(--resorte) .12s backwards; }
 .persona .avatar { animation: none; }
+/* Ya adentro, al pasar de una pantalla a otra: solo entra lo que cambió, corto y sin contar otra vez desde cero. */
+.vt { --t0: 80ms; }
+@keyframes kd-paso { from { opacity: 0; transform: translateY(10px); } }
+.vt .kd-heroe, .de-paso .kd-heroe { animation: kd-flota 3s ease-in-out var(--reloj, 0s) infinite; }
+.de-paso :is(.tarjeta, .dato, .acceso, .nino, .tabla, .buscador, .aviso:not(.aviso-success), .lista-avisos a, .filtro-chips a, .titulo-suelto, .volver, .recientes-titulo) {
+  animation: kd-paso .3s var(--suave) calc(var(--t0, 0ms) + var(--i, 0) * 22ms) backwards; }
+.de-paso :is(.encabezado, .hermanitos a, .inicial, .burbuja, .dato .valor, .linea li, .lista-movil > li, tbody tr, .caja-entrada .logo, .caja-entrada > .tarjeta, .fab, .pestanas) { animation: none; }
+.de-paso :is(.portal .encabezado > div, .caja-entrada > .tarjeta > *) { animation: kd-entra .26s ease var(--t0, 0ms) backwards; }
+.quieta .icono { animation: none !important; } /* sigue en la misma opción del menú: no tiene por qué brincar */
+
 [data-seccion] { animation: kd-sube .35s var(--suave) backwards; } /* las pestañas de la ficha en el celular */
 details[open] > :not(summary) { animation: kd-sube .3s var(--suave) backwards; }
 summary { transition: color .2s; }
 .fab { animation: kd-pop .45s var(--resorte) .35s backwards; }
 
 /* Sellos: caen uno por uno. Con todos llenos, saltan para avisar que ya hay premio. */
-.sello.lleno { animation: kd-pop .45s var(--resorte) calc(250ms + var(--i, 0) * 90ms) backwards; }
-.sellos:not(:has(.sello:not(.lleno))) .sello { animation: kd-pop .45s var(--resorte) calc(250ms + var(--i, 0) * 90ms) backwards, kd-salta 2.4s ease-in-out calc(1.4s + var(--i, 0) * 90ms) infinite; }
+.sello.lleno { animation: kd-pop .4s var(--resorte) calc(160ms + var(--i, 0) * 65ms) backwards; }
+.sellos:not(:has(.sello:not(.lleno))) .sello { animation: kd-pop .4s var(--resorte) calc(160ms + var(--i, 0) * 65ms) backwards, kd-salta 2.4s ease-in-out calc(1.4s + var(--i, 0) * 90ms) infinite; }
 @keyframes kd-salta { 0%, 30%, 100% { transform: none; } 12% { transform: translateY(-7px) scale(1.06); } 20% { transform: translateY(1px); } }
 
 /* ---------- Al pasar el mouse y al tocar ---------- */
@@ -71,8 +94,8 @@ a.opcion:hover .icono, .opcion-boton:hover .icono { transform: scale(1.18) rotat
 a.opcion:active, .opcion-boton:active { transform: scale(.97); }
 .pestana:active .icono { transform: scale(.8); }
 .pestana.activa .icono, .lateral .opcion.activa .icono { animation: kd-brinca .5s var(--suave) .16s; }
-.nino > .icono, .ir-kidicard > .icono, .fila > .icono:last-child, .lista-avisos .icono, .volver .icono { transition: transform .25s var(--resorte); }
-.nino:hover > .icono, .ir-kidicard:hover > .icono, a.fila:hover > .icono:last-child, .lista-avisos a:hover .icono { transform: translateX(5px); }
+.nino > .icono, .ir-kidicard > .icono, .fila > .icono:last-child, .lista-avisos a > .icono, .volver .icono { transition: transform .25s var(--resorte); }
+.nino:hover > .icono, .ir-kidicard:hover > .icono, a.fila:hover > .icono:last-child, .lista-avisos a:hover > .icono { transform: translateX(5px); }
 .volver:hover .icono { transform: translateX(-4px); }
 a.fila { transition: background .15s; }
 tbody tr td { transition: background .15s; }
@@ -114,15 +137,21 @@ form.enviando button[type=submit]::before { content: ""; flex: none; width: 1em;
 .voltear { position: relative; width: 100%; perspective: 1500px; animation: kd-tarjeta .7s var(--resorte) .05s backwards; }
 @keyframes kd-tarjeta { from { opacity: 0; transform: perspective(1200px) translateY(46px) rotateX(-28deg) scale(.86); } }
 .dar-vuelta { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.voltear-dentro { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--giro, 0deg) + var(--ry, 0deg))); }
-.dar-vuelta:checked ~ .voltear-dentro { --giro: 180deg; }
+/* Dos movimientos que no se estorban: «rotate» la voltea y «transform» la inclina con el mouse. */
+.voltear-dentro { position: relative; transform-style: preserve-3d; rotate: y 0deg; transform: rotateX(calc(var(--rx, 0deg) * var(--lado, 1))) rotateY(var(--ry, 0deg));
+  transition: rotate .62s cubic-bezier(.3, .18, .22, 1.12), transform .2s ease-out, scale .2s var(--resorte); }
+.dar-vuelta:checked ~ .voltear-dentro { --lado: -1; rotate: y 180deg; }
 .dar-vuelta:active ~ .voltear-dentro { scale: .97; }
-.voltear-dentro { transition: transform .75s cubic-bezier(.3, 1.35, .5, 1), scale .2s var(--resorte); }
 .dar-vuelta:focus-visible ~ .voltear-dentro { outline: 3px solid var(--azul); outline-offset: 5px; border-radius: 18px; }
 .cara-tarjeta { -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 18px; box-shadow: 0 22px 46px rgba(38, 48, 42, .24); }
 .cara-tarjeta + .cara-tarjeta { position: absolute; inset: 0; transform: rotateY(180deg); }
+/* Además, el lado que no toca se esconde a media vuelta: en algunos iPhone lo que se mueve adentro se alcanzaba a ver por atrás. */
+.cara-tarjeta { transition: visibility 0s .1s; }
+.cara-tarjeta + .cara-tarjeta { visibility: hidden; transition-delay: .2s; }
+.dar-vuelta:checked ~ .voltear-dentro .cara-tarjeta { visibility: hidden; transition-delay: .2s; }
+.dar-vuelta:checked ~ .voltear-dentro .cara-tarjeta + .cara-tarjeta { visibility: visible; transition-delay: .1s; }
 .voltear.recien .dar-vuelta:not(:checked) ~ .voltear-dentro { animation: kd-asoma 1.3s ease-in-out .9s; } /* se asoma una vez: se nota que tiene otro lado */
-@keyframes kd-asoma { 35% { transform: rotateY(-26deg); } 65% { transform: rotateY(7deg); } }
+@keyframes kd-asoma { 35% { rotate: y -26deg; } 65% { rotate: y 7deg; } }
 .voltear .kc-ondas { left: -6%; width: 112%; animation: kd-mece 6s ease-in-out infinite alternate; }
 @keyframes kd-mece { from { transform: translateX(-4.5%); } to { transform: translateX(4.5%); } }
 .voltear .kc-heroe { animation: kd-vuela 3s ease-in-out infinite; }

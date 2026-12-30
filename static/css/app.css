@@ -31,7 +31,7 @@ h1, h2, h3 { font-family: var(--titulos); font-weight: 800; line-height: 1.15; m
 h1 { font-size: 2rem; }
 h2 { font-size: 1.25rem; }
 h3 { font-size: 1.05rem; }
-p { margin: 0 0 .75rem; }
+p { margin: 0 0 .75rem; text-wrap: pretty; } /* sin una palabra sola en el último renglón */
 .icono { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .icono.chico { width: 18px; height: 18px; }
 .icono.grande { width: 30px; height: 30px; }
@@ -47,6 +47,8 @@ p { margin: 0 0 .75rem; }
 .opcion { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; color: var(--tenue); text-decoration: none; font-weight: 600; }
 .opcion:hover { background: var(--tinte); color: var(--texto); }
 .opcion.activa { background: var(--verde); color: var(--texto); font-weight: 800; }
+.fondo { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--verde); } /* lo verde de la opción activa va aparte: se desliza solo, sin llevarse el dibujo */
+.activa:has(> .fondo), .activa .pildora:has(> .fondo) { position: relative; isolation: isolate; background: none; }
 .opcion.pronto { opacity: .55; cursor: default; }
 .opcion.pronto:hover { background: none; color: var(--tenue); }
 .etiqueta-pronto { margin-left: auto; font-size: .7rem; font-weight: 700; background: var(--blanco); border: 1px solid var(--borde); padding: 1px 8px; border-radius: 999px; }
@@ -279,13 +281,13 @@ tr.tachada td { color: var(--tenue); }
 .principal { position: relative; isolation: isolate; overflow-x: clip; }
 .principal::before, .entrada::before { content: ""; position: absolute; left: 0; top: 0; width: calc(100% + 1440px); height: 240px; z-index: -1; pointer-events: none;
   background: url("../img/ondas-cabecera.svg") repeat-x 0 0 / 1440px 70px, linear-gradient(180deg, #E4EFD4 0%, rgba(246, 248, 242, 0) 100%);
-  animation: kd-ola 40s linear infinite; }
+  animation: kd-ola 40s linear var(--reloj, 0s) infinite; }
 
 /* La pantalla de entrar: ondas arriba, mar verde abajo y, si cabe, el bebé a un lado */
 .entrada::after, .principal::after { content: ""; position: absolute; left: 0; bottom: 0; width: calc(100% + 1440px); height: min(34vh, 300px); z-index: -1; pointer-events: none;
   background: linear-gradient(180deg, var(--verde), var(--verde-heroe) 90%);
   --olas: url("../img/ondas-banda.svg") repeat-x 0 0 / 1440px 70px, linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, .7)) no-repeat 0 70px;
-  -webkit-mask: var(--olas); mask: var(--olas); animation: kd-ola 26s linear infinite reverse; }
+  -webkit-mask: var(--olas); mask: var(--olas); animation: kd-ola 26s linear var(--reloj, 0s) infinite reverse; }
 .kd-heroe.entrada-heroe { left: calc(50% + 250px); right: auto; bottom: max(70px, calc(100% - 100vh + 70px)); height: 230px; }
 .principal::after { height: 170px; opacity: .3; } /* muy suave: el texto va encima */
 @media (max-width: 1080px) { /* en el celular el logo se hace a un lado y el bebé se para sobre la tarjeta */
@@ -297,7 +299,7 @@ tr.tachada td { color: var(--tenue); }
 .encabezado { position: relative; background: linear-gradient(120deg, #BFE08F 0%, var(--verde) 45%, var(--verde-heroe) 100%);
   border-radius: 24px; padding: 28px 32px 46px; box-shadow: 0 18px 40px rgba(114, 190, 63, .25); }
 .encabezado::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; border-radius: 0 0 24px 24px; pointer-events: none;
-  background: url("../img/ondas-banda.svg") repeat-x 0 100% / 600px 46px; animation: kd-ola-banda 20s linear infinite; }
+  background: url("../img/ondas-banda.svg") repeat-x 0 100% / 600px 46px; animation: kd-ola-banda 20s linear var(--reloj, 0s) infinite; }
 .encabezado > :not(.kd-heroe) { position: relative; z-index: 2; }
 .encabezado:has(.kd-heroe) { padding-right: 240px; margin-top: 36px; }
 .encabezado .antetitulo { color: #1D3A0C; }
@@ -308,7 +310,7 @@ tr.tachada td { color: var(--tenue); }
 .encabezado .boton:not(.secundario), .encabezado button:not(.secundario) { background: #fff; box-shadow: 0 6px 16px rgba(47, 77, 20, .18); }
 .encabezado label { color: #1D3A0C; }
 .kd-heroe { position: absolute; right: 18px; bottom: 6px; height: 190px; width: auto; z-index: 1; pointer-events: none;
-  filter: drop-shadow(0 10px 14px rgba(6, 58, 115, .25)); animation: kd-flota 3s ease-in-out infinite; }
+  filter: drop-shadow(0 10px 14px rgba(6, 58, 115, .25)); animation: kd-flota 3s ease-in-out var(--reloj, 0s) infinite; }
 
 .antetitulo, .volver, .enlace-chico, details.mas summary, .seccion-titulo { color: var(--azul); }
 .tarjeta, .dato, .acceso { position: relative; }
@@ -423,7 +425,7 @@ input.color-opcion:focus-visible { outline: 3px solid var(--azul); outline-offse
   .pestana:hover { background: none; transform: none; color: var(--texto); }
   .pildora { position: relative; display: grid; place-items: center; width: 58px; height: 30px; border-radius: 999px; transition: background .2s; }
   .pestana.activa { color: var(--texto); font-weight: 800; }
-  .pestana.activa .pildora { background: var(--verde); }
+  .pestana.activa .pildora:not(:has(> .fondo)) { background: var(--verde); }
   .pestana .punto { position: absolute; top: 1px; right: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--azul); border: 2px solid var(--blanco); }
   .pestana-rotulo { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

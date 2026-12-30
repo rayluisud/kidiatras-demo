@@ -10,6 +10,7 @@
 .nino-datos { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid var(--tinte); }
 .nino-datos small { display: block; color: var(--tenue); }
 .nino-datos b { font: 800 1.1rem var(--titulos); }
+.nino-datos b, .portal .dato .valor { font-variant-numeric: tabular-nums; }
 
 /* Cambiar de niño sin regresar */
 .hermanitos { display: flex; gap: 8px; margin-bottom: 14px; padding: 4px; overflow-x: auto; scrollbar-width: none; }
@@ -34,6 +35,8 @@ a.dato { color: inherit; text-decoration: none; border: 0; }
 .costo-extra { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--tinte); }
 .portal .linea .fecha { width: 92px; }
 .movimientos .lado b { white-space: nowrap; }
+.portal .sellos { display: grid; grid-template-columns: repeat(5, minmax(0, 32px)); } /* de cinco en cinco, aunque la pantalla sea chica */
+.portal .sello { width: auto; height: auto; aspect-ratio: 1; }
 .titulo-suelto { margin-bottom: 16px; font-size: 1.6rem; }
 
 /* ---------- Kidicard ---------- */
@@ -46,13 +49,33 @@ a.dato { color: inherit; text-decoration: none; border: 0; }
 .aparte { position: fixed; left: -2000px; top: 0; width: 428px; pointer-events: none; }
 
 /* ---------- Avisos ---------- */
-.lista-avisos { display: grid; gap: 10px; max-width: 760px; margin-bottom: 20px; }
+.lista-avisos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px 14px; margin-bottom: 20px; }
 .lista-avisos a { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; background: var(--blanco); box-shadow: var(--sombra); color: inherit; text-decoration: none; }
-.lista-avisos span { flex: 1; min-width: 0; }
+.lista-avisos .que { flex: 1; min-width: 0; }
 .lista-avisos strong { display: block; overflow-wrap: anywhere; }
-.lista-avisos small, .lista-avisos .icono { color: var(--tenue); }
-.un-aviso { max-width: 720px; }
-.un-aviso h1 { font-size: 1.5rem; margin-bottom: 14px; }
+.lista-avisos small, .lista-avisos > a > .icono { color: var(--tenue); }
+.portal .burbuja { display: grid; place-items: center; flex: none; background: var(--tinte); color: var(--verde-oscuro); }
+.lista-avisos .burbuja { width: 42px; height: 42px; border-radius: 13px; }
+.columna { max-width: 720px; margin: 0 auto; }
+.un-aviso-titulo { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.un-aviso-titulo .burbuja { width: 52px; height: 52px; border-radius: 16px; }
+.un-aviso h1, .un-aviso-titulo p { margin: 0; }
+.un-aviso h1 { font-size: 1.5rem; line-height: 1.2; }
+.un-aviso .boton { margin-top: 10px; }
+.recientes { margin-top: 30px; }
+.recientes-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.recientes-titulo h2 { margin: 0; }
+.recientes-titulo a { font-weight: 700; white-space: nowrap; }
+
+/* ---------- Mi cuenta ---------- */
+.columna .formulario-angosto { max-width: none; }
+.mi-cuenta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.mi-cuenta .tarjeta { margin: 0; }
+.quien-soy { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.quien-soy h2 { margin: 0; }
+.quien-soy .avatar { width: 52px; height: 52px; font-size: 1.35rem; }
+.salir-ancho { margin-top: 16px; }
+.salir-ancho button { width: 100%; justify-content: center; background: var(--blanco); box-shadow: var(--sombra); }
 
 /* ---------- Entrada ---------- */
 .opciones-entrada { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin: 20px 0 0; font-size: .95rem; font-weight: 600; }
@@ -64,7 +87,8 @@ a.dato { color: inherit; text-decoration: none; border: 0; }
 .dar-codigo-partes p:last-child { margin: 12px 0 0; }
 .enlace-prueba { margin: 0; overflow-wrap: anywhere; }
 
-@media (min-width: 901px) { .solo-celular { display: none; } }
+@media (min-width: 901px) { .solo-celular, .en-celular { display: none; } }
+@media (max-width: 900px) { .en-computadora { display: none; } .portal main { padding-top: 18px; } }
 @media (max-width: 700px) {
   .ninos { grid-template-columns: 1fr; gap: 12px; }
   .nino { padding: 16px; gap: 12px; }
@@ -72,6 +96,9 @@ a.dato { color: inherit; text-decoration: none; border: 0; }
   .portal .rejilla > :nth-child(3) { grid-column: 1 / -1; }
   .ir-kidicard { flex-direction: row; }
   .titulo-suelto { font-size: 1.35rem; }
+  .portal .encabezado:has(.kd-heroe) { padding-right: 122px; }
+  .portal .encabezado h1 { font-size: 1.28rem; text-wrap: balance; }
+  .portal .encabezado .sub { text-wrap: balance; }
   .lista-avisos a { padding: 14px; }
   .dar-codigo-partes { flex-direction: column; align-items: stretch; }
   .dar-codigo-partes img { margin: 0 auto; }
