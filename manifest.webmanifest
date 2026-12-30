@@ -1,7 +1,7 @@
 {
-  "name": "Kidiatras Demo",
-  "short_name": "Kidiatras Demo",
-  "description": "Demostración con una familia inventada.",
+  "name": "Kidiatras",
+  "short_name": "Kidiatras",
+  "description": "La membresía de tus niños, su saldo y su Kidicard.",
   "lang": "es-MX",
   "start_url": "./index.html",
   "scope": "./",

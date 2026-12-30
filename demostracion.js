@@ -1,7 +1,7 @@
 // Hace el papel del sistema, dentro del teléfono: revisa lo que se escribe y abre la pantalla que contestaría. Las pantallas las
 // escribió el sistema de verdad con una familia inventada. Nada de lo que se escribe sale de aquí ni se guarda al cerrar.
 (function () {
-  var pagina = document.documentElement, CORREO = "paula@example.com", CELULAR = "2295550115", INICIAL = "tres gatos azules";
+  var pagina = document.documentElement, CORREO = "paula@gmail.com", CELULAR = "2295550115", INICIAL = "tres gatos azules";
 
   // ---------- Lo que recuerda, hasta que se cierra ----------
   function dato(cual, valor) {
@@ -91,15 +91,6 @@
     if (usuario) usuario.value = dato("escrito") || CORREO;
     if (contrasena && !dato("escrito")) contrasena.value = clave();
     if (contrasena) dato("escrito", null);
-    var entras = document.querySelector("[data-clave]");
-    if (entras) entras.textContent = clave();
-
-    var como = document.querySelector("[data-instalar]"), aparato = navigator.userAgent;
-    if (como && !navigator.standalone && !matchMedia("(display-mode: standalone)").matches) {
-      var celular = /iPhone|iPad|iPod/.test(aparato) ? "iphone" : /Android/.test(aparato) ? "android" : "";
-      como.querySelectorAll("[data-en]").forEach(function (p) { p.hidden = p.dataset.en !== celular; });
-      como.hidden = !celular;
-    }
   });
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sin-internet.js").catch(function () {}); // sin él, solo pide internet
