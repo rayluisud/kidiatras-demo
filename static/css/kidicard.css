@@ -1,0 +1,50 @@
+/* Kidicard del color que escoge cada niño (diseño elegido el 2026-12-17). Se usa en la ficha, la vista previa y la impresión.
+   Medidas en cqw (1cqw = 1 % del ancho de la tarjeta): la misma tarjeta sirve a 400 px o a 85.6 mm. */
+.kc { --c1: #E5731B; --c2: #B9540B; position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 85.6 / 54;
+  width: 100%; border-radius: 18px; color: #fff; font-family: "Nunito", system-ui, sans-serif;
+  background: radial-gradient(circle at 75% 25%, color-mix(in srgb, var(--c1) 80%, #fff), var(--c1) 45%, var(--c2) 100%);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.kcv { --c1: #E5731B; --c2: #B9540B; } /* naranja si no trae color; los colores de abajo la sustituyen */
+.kc-naranja { --c1: #E5731B; --c2: #B9540B; }
+.kc-morado { --c1: #6C4AB6; --c2: #4B2F8F; }
+.kc-azul { --c1: #1565B5; --c2: #063A73; }
+.kc-turquesa { --c1: #2BA39A; --c2: #1D766F; }
+.kc-rosa { --c1: #D6457E; --c2: #A82C5C; }
+.kc-verde { --c1: #5FAE34; --c2: #3F7F1E; }
+.kc-ondas { position: absolute; left: 0; bottom: 0; width: 100%; height: 17.5cqw; }
+.kc-inicial { position: absolute; right: 1.2cqw; top: -8.2cqw; font: 900 60.7cqw/1 "Nunito", sans-serif; color: rgba(255,255,255,.16); }
+.kc-heroe { position: absolute; right: .9cqw; bottom: 3.5cqw; height: 38.5cqw; width: auto; filter: drop-shadow(0 1.6cqw 2cqw rgba(0,0,0,.3)); }
+.kc-info { position: absolute; left: 5.1cqw; top: 4.4cqw; bottom: 3.6cqw; width: 58cqw; display: flex; flex-direction: column; align-items: flex-start; }
+.kc-logo { height: 8.2cqw; width: auto; }
+.kc-marca { margin-top: 1cqw; font: 800 2.3cqw "Nunito", sans-serif; letter-spacing: .18em; text-transform: uppercase; opacity: .92; }
+.kc-nombre { margin: auto 0 0; font: 900 5.8cqw/1.05 "Nunito", sans-serif; }
+.kc-nombre.largo { font-size: 4.2cqw; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.kc-desde { margin: 1.4cqw 0 0; font: 700 2.6cqw "Nunito", sans-serif; opacity: .92; }
+.kc-folio { margin-top: auto; padding: .5cqw 1.6cqw; border-radius: 999px; background: rgba(255,255,255,.18); font: 800 2.6cqw "Nunito", sans-serif; letter-spacing: .1em; }
+
+/* ---------- Vuelta ----------
+   El lector ve con luz roja: sobre un fondo de color las barras se pierden. Por eso el código va aquí, sobre
+   blanco: barras de 0.33 mm (123 barras = 40.6 mm) y 15 barras de margen a cada lado. Probado con un lector
+   de software a 300 ppp en los 6 colores, también borroso. */
+.kcv { position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 85.6 / 54;
+  width: 100%; border-radius: 18px; background: #fff; color: #26302A; font-family: "Nunito", system-ui, sans-serif;
+  display: flex; flex-direction: column; align-items: center; box-shadow: inset 0 0 0 1px #E3E8DC;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.kcv-banda { align-self: stretch; height: 14cqw; padding: 0 5.1cqw; display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(120deg, var(--c1), var(--c2)); color: #fff; }
+.kcv-banda img { height: 7cqw; width: auto; }
+.kcv-banda span { font: 800 2.4cqw "Nunito", sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.kcv-inicial { position: absolute; right: 3cqw; bottom: -9cqw; font: 900 40cqw/1 "Nunito", sans-serif; color: var(--c1); opacity: .08; }
+.kcv-codigo { position: relative; margin-top: 4.5cqw; width: 59cqw; padding: 0 5.78cqw; background: #fff; line-height: 0; color: #000; }
+.kcv-codigo .barras { display: block; width: 100%; height: 14cqw; }
+.kcv-digitos { position: relative; margin-top: 1cqw; font: 700 3.2cqw ui-monospace, Consolas, monospace; letter-spacing: .16em; }
+.kcv-texto { position: relative; margin: 2.4cqw 0 0; text-align: center; font: 700 2.5cqw/1.45 "Nunito", sans-serif; color: #5B6A60; }
+.kcv-pie { position: relative; margin: auto 0 3.4cqw; font: 600 2.4cqw "Nunito", sans-serif; color: #5B6A60; }
+.kcv-pie strong { color: #26302A; }
+/* La vuelta en una pantalla (portal): el código lo más grande que cabe, porque de ahí lo lee el lector */
+.kcv.digital .kcv-banda { height: 11cqw; }
+.kcv.digital .kcv-codigo { width: 84cqw; margin-top: 3.6cqw; padding: 0 5.87cqw; }
+.kcv.digital .kcv-codigo .barras { height: 22cqw; }
+.kcv.digital .kcv-digitos { font-size: 4.4cqw; }
+.kcv.digital .kcv-texto { margin-top: 1.6cqw; font-size: 3cqw; }
+.kcv.digital .kcv-pie { margin-bottom: 2.6cqw; padding: 0 5cqw; font-size: 2.8cqw; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

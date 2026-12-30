@@ -1,0 +1,78 @@
+/* Portal de los papás (etapa 5). Usa la misma base que el sistema (app.css): aquí va solo lo suyo. */
+
+/* ---------- Mis niños ---------- */
+.ninos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.nino { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 20px; color: inherit; text-decoration: none;
+  background: var(--blanco); border-radius: 20px; box-shadow: var(--sombra); }
+.nino .inicial { width: 56px; height: 56px; font-size: 1.5rem; }
+.nino > .icono { color: var(--tenue); }
+.nino-quien strong { display: block; font: 800 1.12rem/1.2 var(--titulos); margin-bottom: 6px; overflow-wrap: anywhere; }
+.nino-datos { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid var(--tinte); }
+.nino-datos small { display: block; color: var(--tenue); }
+.nino-datos b { font: 800 1.1rem var(--titulos); }
+
+/* Cambiar de niño sin regresar */
+.hermanitos { display: flex; gap: 8px; margin-bottom: 14px; padding: 4px; overflow-x: auto; scrollbar-width: none; }
+.hermanitos::-webkit-scrollbar { display: none; }
+.hermanitos a { display: flex; align-items: center; gap: 8px; flex: none; padding: 5px 16px 5px 5px; border-radius: 999px; background: var(--blanco);
+  color: var(--tenue); font-weight: 700; text-decoration: none; box-shadow: 0 0 0 1px var(--borde); }
+.hermanitos a.activa { color: var(--texto); box-shadow: 0 0 0 2px var(--verde-oscuro); }
+.hermanitos .inicial { width: 32px; height: 32px; font-size: .9rem; }
+
+/* ---------- Membresía y saldo ---------- */
+.encabezado-estado { margin: 10px 0 0; }
+.dato .valor small { font-size: .55em; font-weight: 700; color: var(--tenue); }
+.dato progress { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; margin: 6px 0 2px; border: 0; border-radius: 99px; overflow: hidden; background: var(--tinte); }
+.dato progress::-webkit-progress-bar { background: var(--tinte); }
+.dato progress::-webkit-progress-value { background: var(--verde-heroe); border-radius: 99px; }
+.dato progress::-moz-progress-bar { background: var(--verde-heroe); border-radius: 99px; }
+a.dato { color: inherit; text-decoration: none; border: 0; }
+.portal .tarjeta > h2 { margin-bottom: 10px; }
+.ir-kidicard { align-items: center; margin-bottom: 20px; }
+.ir-kidicard > div { flex: 1; }
+.ir-kidicard > .icono { color: var(--tenue); }
+.costo-extra { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--tinte); }
+.portal .linea .fecha { width: 92px; }
+.movimientos .lado b { white-space: nowrap; }
+.titulo-suelto { margin-bottom: 16px; font-size: 1.6rem; }
+
+/* ---------- Kidicard ---------- */
+.kidicard-digital { max-width: 540px; margin: 0 auto; }
+.kidicard-digital .titulo-suelto, .nota-brillo { text-align: center; }
+.nota-brillo { margin: 6px 0 0; font-size: .9rem; }
+.junto { white-space: nowrap; }
+.guardar { width: 100%; justify-content: center; margin: 24px 0 10px; }
+.centrado { text-align: center; }
+.aparte { position: fixed; left: -2000px; top: 0; width: 428px; pointer-events: none; }
+
+/* ---------- Avisos ---------- */
+.lista-avisos { display: grid; gap: 10px; max-width: 760px; margin-bottom: 20px; }
+.lista-avisos a { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; background: var(--blanco); box-shadow: var(--sombra); color: inherit; text-decoration: none; }
+.lista-avisos span { flex: 1; min-width: 0; }
+.lista-avisos strong { display: block; overflow-wrap: anywhere; }
+.lista-avisos small, .lista-avisos .icono { color: var(--tenue); }
+.un-aviso { max-width: 720px; }
+.un-aviso h1 { font-size: 1.5rem; margin-bottom: 14px; }
+
+/* ---------- Entrada ---------- */
+.opciones-entrada { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin: 20px 0 0; font-size: .95rem; font-weight: 600; }
+.campo-codigo { text-transform: uppercase; letter-spacing: .14em; font: 700 1.3rem ui-monospace, Consolas, monospace; text-align: center; }
+
+/* ---------- Dar acceso (personal) ---------- */
+.dar-codigo-partes { display: flex; gap: 24px; align-items: center; }
+.dar-codigo-partes img { flex: none; width: 200px; height: 200px; border-radius: 12px; background: #fff; }
+.dar-codigo-partes p:last-child { margin: 12px 0 0; }
+.enlace-prueba { margin: 0; overflow-wrap: anywhere; }
+
+@media (min-width: 901px) { .solo-celular { display: none; } }
+@media (max-width: 700px) {
+  .ninos { grid-template-columns: 1fr; gap: 12px; }
+  .nino { padding: 16px; gap: 12px; }
+  .portal .rejilla:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* Vigencia a lo ancho: sus fechas no caben en un tercio */
+  .portal .rejilla > :nth-child(3) { grid-column: 1 / -1; }
+  .ir-kidicard { flex-direction: row; }
+  .titulo-suelto { font-size: 1.35rem; }
+  .lista-avisos a { padding: 14px; }
+  .dar-codigo-partes { flex-direction: column; align-items: stretch; }
+  .dar-codigo-partes img { margin: 0 auto; }
+}

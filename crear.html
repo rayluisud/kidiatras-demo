@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-hecha="30/12/2026" data-pide="enlace">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="demostracion.js"></script>
+  <style>@view-transition { navigation: auto; }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crea tu contraseña · Membresías Kidiatras</title>
+  <link rel="icon" type="image/png" href="static/img/favicon.png">
+  <link rel="apple-touch-icon" href="static/img/icono-180.png">
+  <link rel="preload" href="static/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/app.css">
+  <link rel="stylesheet" href="static/css/movimiento.css">
+  <script src="static/js/movimiento.js" defer></script>
+  <link rel="stylesheet" href="static/css/portal.css">  <link rel="stylesheet" href="demostracion.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Kidiatras Demo">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<main class="entrada"><div class="caja-entrada">
+  <img class="logo" src="static/img/logo-kidiatras.png" alt="Kidiatras Pediatría Global" width="330" height="230">
+  <span class="ambiente">Demostración</span>  <img class="kd-heroe entrada-heroe" src="static/img/heroe.webp" alt="" width="240" height="189">
+    <div class="tarjeta">  <h1>Hola, Paula</h1>
+  <p>Crea otra contraseña. Nadie en la clínica la va a ver.</p>
+  <form method="post" data-hace="crear">
+            <label for="id_entras">Vas a entrar con</label><input type="text" id="id_entras" value="paula@example.com" autocomplete="username" readonly>
+    <div class="campo">
+        <label for="id_password1">Contraseña nueva</label><input type="password" name="password1" id="id_password1" required="required" aria-describedby="id_password1_ayuda" autocomplete="new-password">
+    <span class="ayuda" id="id_password1_ayuda">Mínimo 12 caracteres. Una frase corta es fácil de recordar: «tres gatos azules».</span>  </div>
+<div class="campo">
+        <label for="id_password2">Escríbela otra vez</label><input type="password" name="password2" id="id_password2" required="required" autocomplete="new-password">
+      </div>
+    <button type="submit">Guardar y entrar</button>
+  </form>
+</div>
+  <p class="pie-entrada">Sistema de membresías · Kidiatras Pediatría Global</p>
+</div>
+</main>
+<script src="fechas.js"></script>
+</body>
+</html>

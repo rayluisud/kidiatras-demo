@@ -1,0 +1,138 @@
+/* Todo lo que se mueve: al cambiar de pantalla, al aparecer, al tocar y al terminar algo.
+   Va aparte para poder ajustarlo o quitarlo sin tocar el diseño. Las ondas y el bebé siguen en app.css.
+   No se apaga con «reducir movimiento» del equipo: con eso puesto en Windows no se vería nada de esto. Por eso todo es corto y de pocos puntos. */
+:root { --resorte: cubic-bezier(.34, 1.56, .64, 1); --suave: cubic-bezier(.2, .8, .2, 1); }
+
+/* ---------- De una pantalla a otra: el menú se queda quieto y lo verde se desliza a la opción nueva (el permiso para hacerlo va dentro de cada página: EncabezadosSeguros) ---------- */
+.lateral { view-transition-name: lateral; }
+.lateral .opcion.activa { view-transition-name: opcion-activa; }
+/* La pantalla de antes se desvanece encima de la nueva (así nunca queda en blanco); de lo demás se ve de una vez lo nuevo. */
+::view-transition-group(*) { animation-duration: .34s; animation-timing-function: var(--suave); }
+::view-transition-old(*) { display: none; }
+::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { display: block; z-index: 1; mix-blend-mode: normal; animation: kd-sale .16s ease both; }
+@keyframes kd-sale { to { opacity: 0; } }
+@media (max-width: 900px) {
+  .barra-abajo { view-transition-name: barra; }
+  .pestana.activa .pildora { view-transition-name: pildora; }
+}
+
+/* ---------- Al aparecer: una cosa tras otra ---------- */
+@keyframes kd-sube { from { opacity: 0; transform: translateY(16px); } }
+@keyframes kd-baja { from { opacity: 0; transform: translateY(-14px) scale(.985); } }
+@keyframes kd-lado { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes kd-pop { from { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.15); } }
+@keyframes kd-crece { from { opacity: 0; transform: scale(.6); } } /* sin pasarse: una cifra larga no cabría */
+@keyframes kd-brinca { 40% { transform: scale(1.3) rotate(-8deg); } 70% { transform: scale(.94); } }
+@keyframes kd-llega { from { opacity: 0; transform: translate(46px, 26px) rotate(12deg) scale(.7); } }
+@keyframes kd-llena { from { width: 0; } }
+
+:nth-child(2) { --i: 1; } :nth-child(3) { --i: 2; } :nth-child(4) { --i: 3; } :nth-child(5) { --i: 4; } :nth-child(6) { --i: 5; }
+:nth-child(7) { --i: 6; } :nth-child(8) { --i: 7; } :nth-child(n + 9) { --i: 8; } :nth-child(1) { --i: 0; }
+
+.tarjeta, .dato, .acceso, .nino, .tabla, .buscador, .aviso, .lista-avisos a, .filtro-chips a, .hermanitos a, .pestanas {
+  animation: kd-sube .42s var(--suave) calc(var(--i, 0) * 40ms) backwards; }
+.linea li, .lista-movil > li, tbody tr:nth-child(-n + 14) { animation: kd-lado .36s var(--suave) calc(60ms + var(--i, 0) * 28ms) backwards; }
+.encabezado { animation: kd-baja .4s var(--suave) backwards; }
+.titulo-suelto { animation: kd-lado .45s var(--suave) backwards; }
+.caja-entrada .logo { animation: kd-pop .6s var(--resorte) backwards; }
+.kd-heroe { animation: kd-llega .7s var(--resorte) .12s backwards, kd-flota 3s ease-in-out .82s infinite; }
+progress::-webkit-progress-value { animation: kd-llena .9s var(--suave) .25s backwards; }
+progress::-moz-progress-bar { animation: kd-llena .9s var(--suave) .25s backwards; }
+.dato .valor { animation: kd-crece .45s var(--suave) calc(40ms + var(--i, 0) * 40ms) backwards; transform-origin: 0 60%; }
+.inicial, .burbuja, .persona .avatar { animation: kd-pop .5s var(--resorte) .12s backwards; }
+.persona .avatar { animation: none; }
+[data-seccion] { animation: kd-sube .35s var(--suave) backwards; } /* las pestañas de la ficha en el celular */
+details[open] > :not(summary) { animation: kd-sube .3s var(--suave) backwards; }
+summary { transition: color .2s; }
+.fab { animation: kd-pop .45s var(--resorte) .35s backwards; }
+
+/* Sellos: caen uno por uno. Con todos llenos, saltan para avisar que ya hay premio. */
+.sello.lleno { animation: kd-pop .45s var(--resorte) calc(250ms + var(--i, 0) * 90ms) backwards; }
+.sellos:not(:has(.sello:not(.lleno))) .sello { animation: kd-pop .45s var(--resorte) calc(250ms + var(--i, 0) * 90ms) backwards, kd-salta 2.4s ease-in-out calc(1.4s + var(--i, 0) * 90ms) infinite; }
+@keyframes kd-salta { 0%, 30%, 100% { transform: none; } 12% { transform: translateY(-7px) scale(1.06); } 20% { transform: translateY(1px); } }
+
+/* ---------- Al pasar el mouse y al tocar ---------- */
+button, .boton, .fab { transition: transform .2s var(--resorte), box-shadow .2s, background .2s, opacity .2s; }
+button:not(.opcion-boton, .plegar, .pestana):hover, .boton:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(114, 190, 63, .3); }
+.boton.secundario:hover, button.secundario:hover { box-shadow: 0 6px 14px rgba(38, 48, 42, .1); }
+button:not(.opcion-boton, .plegar):active, .boton:active, .fab:active { transform: scale(.95); transition-duration: .08s; }
+a.acceso, a.dato, .nino, .lista-avisos a { transition: transform .25s var(--resorte), box-shadow .25s, border-color .2s; }
+a.acceso:hover, a.dato:hover, .nino:hover, .lista-avisos a:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(38, 48, 42, .14); }
+a.acceso:active, a.dato:active, .nino:active, .lista-avisos a:active { transform: scale(.975); transition-duration: .08s; }
+.hermanitos a, .filtro-chips a, .pestanas label { transition: transform .2s var(--resorte), background .2s, box-shadow .2s, color .2s; }
+.hermanitos a:active, .filtro-chips a:active, .pestanas label:active { transform: scale(.94); }
+
+.burbuja { transition: background .25s, color .25s, transform .3s var(--resorte); }
+a.acceso:hover .burbuja { background: linear-gradient(140deg, var(--verde), var(--verde-heroe)); color: #1D3A0C; transform: rotate(-6deg) scale(1.08); }
+.opcion { transition: background .2s, color .2s, transform .2s var(--resorte); }
+.opcion .icono, .pestana .icono { transition: transform .3s var(--resorte); }
+a.opcion:hover .icono, .opcion-boton:hover .icono { transform: scale(1.18) rotate(-6deg); }
+a.opcion:active, .opcion-boton:active { transform: scale(.97); }
+.pestana:active .icono { transform: scale(.8); }
+.pestana.activa .icono, .lateral .opcion.activa .icono { animation: kd-brinca .5s var(--suave) .16s; }
+.nino > .icono, .ir-kidicard > .icono, .fila > .icono:last-child, .lista-avisos .icono, .volver .icono { transition: transform .25s var(--resorte); }
+.nino:hover > .icono, .ir-kidicard:hover > .icono, a.fila:hover > .icono:last-child, .lista-avisos a:hover .icono { transform: translateX(5px); }
+.volver:hover .icono { transform: translateX(-4px); }
+a.fila { transition: background .15s; }
+tbody tr td { transition: background .15s; }
+
+/* La onda que sale del dedo (static/js/movimiento.js) */
+.toque { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.toque i { position: absolute; border-radius: 50%; background: rgba(114, 190, 63, .3); opacity: 0; }
+:is(button, .boton):not(.secundario, .opcion-boton) > .toque i, .fab > .toque i { background: rgba(255, 255, 255, .6); }
+
+/* ---------- Formularios ---------- */
+input, select, textarea { transition: border-color .2s, box-shadow .2s, background .2s; }
+label { transition: color .2s; }
+label:has(+ :is(input, select, textarea):focus) { color: var(--verde-oscuro); }
+input:is([type=checkbox], [type=radio]):checked:not(.dar-vuelta) { animation: kd-pop .3s var(--resorte); }
+@keyframes kd-tiembla { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.errorlist, .aviso.aviso-error { animation: kd-tiembla .45s ease .1s; }
+
+/* Guardando: el botón gira hasta que contesta */
+form.enviando button[type=submit]::before { content: ""; flex: none; width: 1em; height: 1em; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: kd-gira .7s linear infinite; }
+@keyframes kd-gira { to { transform: rotate(1turn); } }
+
+/* Listo: la palomita se dibuja y salen chispitas */
+.aviso.aviso-success { animation: kd-baja .45s var(--resorte) backwards; }
+.aviso-ok { position: relative; animation: kd-pop .5s var(--resorte) .1s backwards; }
+.aviso-ok .icono { stroke-dasharray: 32; animation: kd-dibuja .45s ease .3s backwards; }
+@keyframes kd-dibuja { from { stroke-dashoffset: 32; } }
+.aviso-ok::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; opacity: 0;
+  box-shadow: 0 -30px var(--verde-heroe), 21px -21px #F2B33D, 30px 0 var(--azul), 21px 21px var(--verde-heroe), 0 30px #F2B33D, -21px 21px var(--azul), -30px 0 var(--verde-heroe), -21px -21px #E5731B;
+  animation: kd-chispas .7s ease-out .4s; }
+@keyframes kd-chispas { from { opacity: 1; transform: scale(.35); } to { opacity: 0; transform: scale(1.35) rotate(25deg); } }
+
+/* ---------- La hoja que sube («Más» y filtros) ---------- */
+.hoja, .filtros[popover] { transition-duration: .38s; transition-timing-function: var(--suave); }
+.hoja::backdrop, .filtros[popover]::backdrop { transition: background .3s, overlay .3s allow-discrete, display .3s allow-discrete; }
+@starting-style { .hoja:popover-open::backdrop, .filtros[popover]:popover-open::backdrop { background: transparent; } }
+.hoja:popover-open .opcion { animation: kd-sube .4s var(--suave) calc(80ms + var(--i, 0) * 40ms) backwards; }
+
+/* ---------- La Kidicard se voltea al tocarla. Es una casilla encima de la tarjeta: sirve también con el teclado y sin JavaScript ---------- */
+.voltear { position: relative; width: 100%; perspective: 1500px; animation: kd-tarjeta .7s var(--resorte) .05s backwards; }
+@keyframes kd-tarjeta { from { opacity: 0; transform: perspective(1200px) translateY(46px) rotateX(-28deg) scale(.86); } }
+.dar-vuelta { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.voltear-dentro { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--giro, 0deg) + var(--ry, 0deg))); }
+.dar-vuelta:checked ~ .voltear-dentro { --giro: 180deg; }
+.dar-vuelta:active ~ .voltear-dentro { scale: .97; }
+.voltear-dentro { transition: transform .75s cubic-bezier(.3, 1.35, .5, 1), scale .2s var(--resorte); }
+.dar-vuelta:focus-visible ~ .voltear-dentro { outline: 3px solid var(--azul); outline-offset: 5px; border-radius: 18px; }
+.cara-tarjeta { -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 18px; box-shadow: 0 22px 46px rgba(38, 48, 42, .24); }
+.cara-tarjeta + .cara-tarjeta { position: absolute; inset: 0; transform: rotateY(180deg); }
+.voltear.recien .dar-vuelta:not(:checked) ~ .voltear-dentro { animation: kd-asoma 1.3s ease-in-out .9s; } /* se asoma una vez: se nota que tiene otro lado */
+@keyframes kd-asoma { 35% { transform: rotateY(-26deg); } 65% { transform: rotateY(7deg); } }
+.voltear .kc-ondas { left: -6%; width: 112%; animation: kd-mece 6s ease-in-out infinite alternate; }
+@keyframes kd-mece { from { transform: translateX(-4.5%); } to { transform: translateX(4.5%); } }
+.voltear .kc-heroe { animation: kd-vuela 3s ease-in-out infinite; }
+@keyframes kd-vuela { 50% { transform: translateY(-4%) rotate(-1.5deg); } }
+.voltear .kc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .42) 50%, transparent 60%) no-repeat 0 0 / 260% 100%;
+  background-position: 130% 0; animation: kd-brillo 1.3s ease .5s backwards; }
+@keyframes kd-brillo { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+.voltear-pista { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 0; color: var(--tenue); font-weight: 600; text-align: center; }
+.voltear-pista .icono { color: var(--verde-oscuro); animation: kd-pista 3.2s ease-in-out 2.4s infinite; }
+@keyframes kd-pista { 0%, 55%, 100% { transform: none; } 75% { transform: rotate(180deg); } }
+.voltear:has(.dar-vuelta:checked) ~ .voltear-pista .de-frente, .voltear:not(:has(.dar-vuelta:checked)) ~ .voltear-pista .de-vuelta { display: none; }
+
+@media print { .principal::before, .principal::after { display: none; } *, *::before, *::after { animation: none !important; transition: none !important; } }

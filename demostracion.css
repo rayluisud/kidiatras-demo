@@ -1,0 +1,15 @@
+/* Solo de la demostración: lo que no existe en la página de verdad. */
+.pista-demo { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--tinte); color: var(--tenue); font-size: .88rem; }
+.pista-demo p { margin: 0; }
+.pista-demo p + p { margin-top: 8px; }
+.pista-demo code { font-weight: 700; color: var(--texto); }
+.llego { display: flex; align-items: center; gap: 12px; margin: 18px 0; padding: 14px 16px; border-radius: 16px; background: var(--blanco); box-shadow: var(--sombra), 0 0 0 1px var(--borde);
+  color: inherit; text-decoration: none; animation: llego .5s 1.6s cubic-bezier(.2, 1.2, .4, 1) both; }
+.llego span { flex: 1; min-width: 0; }
+.llego strong, .llego small { display: block; }
+.llego small, .llego > .icono:last-child { color: var(--tenue); }
+.llego > .icono:first-child { color: var(--verde-oscuro); }
+@keyframes llego { from { opacity: 0; transform: translateY(-14px) scale(.97); } }
+/* En el correo, que no lleva los estilos de la página */
+.de-vuelta-demo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 12px 16px; font: 600 14px/1.3 "Nunito Sans", "Segoe UI", Arial, sans-serif; color: #56655B; background: #fff; border-bottom: 1px solid #E3E8DC; }
+.de-vuelta-demo a { padding: 6px 0; color: #0B4F9E; text-decoration: none; }

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-hecha="30/12/2026" data-base="codigo">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="demostracion.js"></script>
+  <style>@view-transition { navigation: auto; }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Código de recepción · Membresías Kidiatras</title>
+  <link rel="icon" type="image/png" href="static/img/favicon.png">
+  <link rel="apple-touch-icon" href="static/img/icono-180.png">
+  <link rel="preload" href="static/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/app.css">
+  <link rel="stylesheet" href="static/css/movimiento.css">
+  <script src="static/js/movimiento.js" defer></script>
+  <link rel="stylesheet" href="static/css/portal.css">  <link rel="stylesheet" href="demostracion.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Kidiatras Demo">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<main class="entrada"><div class="caja-entrada">
+  <img class="logo" src="static/img/logo-kidiatras.png" alt="Kidiatras Pediatría Global" width="330" height="230">
+  <span class="ambiente">Demostración</span>  <img class="kd-heroe entrada-heroe" src="static/img/heroe.webp" alt="" width="240" height="189">
+    <div class="tarjeta">  <h1>Código de recepción</h1>
+  <p>Escribe el código que te dieron para crear tu contraseña.</p>
+  <form method="post" data-hace="codigo">
+        <div class="campo">
+        <label for="id_codigo">Código</label><input type="text" name="codigo" id="id_codigo" required="required" aria-invalid="true" aria-describedby="id_codigo_error" class="campo-codigo" maxlength="40" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="ABCD 2345">
+      <ul class="errorlist" id="id_codigo_error"><li>Ese código no es correcto o ya no sirve. Pide otro en recepción.</li></ul>
+</div>
+    <button type="submit">Continuar</button>
+  </form>
+  <p class="opciones-entrada"><a href="index.html">Ya tengo contraseña</a></p><div class="pista-demo"><p><strong>Demostración:</strong> sirve cualquier código de 8 letras y números, como ABCD 2345.</p></div>
+</div>
+  <p class="pie-entrada">Sistema de membresías · Kidiatras Pediatría Global</p>
+</div>
+</main>
+<script src="fechas.js"></script>
+</body>
+</html>

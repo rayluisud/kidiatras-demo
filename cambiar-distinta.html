@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-hecha="30/12/2026" data-pide="sesion" data-base="cambiar">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="demostracion.js"></script>
+  <style>@view-transition { navigation: auto; }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3F6EE">
+  <title>Cambiar contraseña · Membresías Kidiatras</title>
+  <link rel="icon" type="image/png" href="static/img/favicon.png">
+  <link rel="apple-touch-icon" href="static/img/icono-180.png">
+  <link rel="preload" href="static/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/app.css">
+  <link rel="stylesheet" href="static/css/kidicard.css">
+  <link rel="stylesheet" href="static/css/movimiento.css">
+  <link rel="stylesheet" href="static/css/portal.css">
+    <script src="static/js/panel.js"></script>
+  <script src="static/js/movimiento.js" defer></script>
+  <link rel="stylesheet" href="demostracion.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Kidiatras Demo">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body class="portal">
+<div class="app">
+  <aside class="lateral">
+    <a class="logo" href="ninos.html"><img src="static/img/logo-kidiatras-corto.png" alt="Kidiatras" width="326" height="195"></a>
+        <a class="opcion" href="ninos.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#pacientes"></use></svg><span class="rotulo">Mis niños</span></a>
+        <a class="opcion" href="membresia-ximena.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#consultas"></use></svg><span class="rotulo">Membresía</span></a>
+        <a class="opcion" href="kidicard-ximena.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#kidicard"></use></svg><span class="rotulo">Kidicard</span></a>
+        <a class="opcion" href="saldo-ximena.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#billete"></use></svg><span class="rotulo">Mi saldo</span></a>
+        <a class="opcion" href="avisos.html"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#avisos"></use></svg><span class="rotulo">Avisos</span></a>
+        <a class="opcion activa" href="cuenta.html" aria-current="page"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#usuarios"></use></svg><span class="rotulo">Mi cuenta</span></a>
+        <div class="pie">
+      <div class="persona"><span class="avatar">P</span><div><strong>Paula</strong><small>Paz</small></div></div>
+      <form method="post" data-hace="salir"><button class="opcion opcion-boton" type="submit"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#salir"></use></svg><span class="rotulo">Salir</span></button></form>
+    </div>
+  </aside>
+  <div class="principal">
+    <header class="cabecera">
+      <a class="logo-movil" href="ninos.html"><img src="static/img/logo-kidiatras-corto.png" alt="Kidiatras" width="326" height="195"></a>
+      <span class="ambiente">Demostración</span>    </header>
+    <main>
+                  <a class="volver" href="cuenta.html"><svg class="icono chico" aria-hidden="true"><use href="static/img/iconos.svg#atras"></use></svg>Mi cuenta</a>
+<h1 class="titulo-suelto">Cambiar contraseña</h1>
+<form method="post" class="tarjeta formulario-angosto" data-hace="cambiar">
+      <div class="campo">
+        <label for="id_oldpassword">Contraseña actual</label><input type="password" name="oldpassword" id="id_oldpassword" required="required" autocomplete="current-password">
+      </div>
+  <div class="campo">
+        <label for="id_password1">Contraseña nueva</label><input type="password" name="password1" id="id_password1" required="required" aria-describedby="id_password1_ayuda" autocomplete="new-password">
+    <span class="ayuda" id="id_password1_ayuda">Mínimo 12 caracteres. Una frase corta es fácil de recordar: «tres gatos azules».</span>  </div>
+<div class="campo">
+        <label for="id_password2">Escríbela otra vez</label><input type="password" name="password2" id="id_password2" required="required" aria-invalid="true" aria-describedby="id_password2_error" autocomplete="new-password">
+      <ul class="errorlist" id="id_password2_error"><li>Las dos contraseñas no coinciden.</li></ul>
+</div>
+  <button type="submit"><svg class="icono chico" aria-hidden="true"><use href="static/img/iconos.svg#ok"></use></svg>Guardar</button>
+</form>
+    </main>
+  </div>
+</div>
+<nav class="barra-abajo" aria-label="Menú">
+        <a class="pestana" href="ninos.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#pacientes"></use></svg></span><span class="pestana-rotulo">Mis niños</span></a>
+              <a class="pestana" href="kidicard-ximena.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#kidicard"></use></svg></span><span class="pestana-rotulo">Kidicard</span></a>
+          <a class="pestana" href="saldo-ximena.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#billete"></use></svg></span><span class="pestana-rotulo">Mi saldo</span></a>
+          <a class="pestana" href="avisos.html"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#avisos"></use></svg></span><span class="pestana-rotulo">Avisos</span></a>
+          <a class="pestana activa" href="cuenta.html" aria-current="page"><span class="pildora"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#usuarios"></use></svg></span><span class="pestana-rotulo">Mi cuenta</span></a>
+    </nav>
+<script src="fechas.js"></script>
+</body>
+</html>
