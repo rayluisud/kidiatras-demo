@@ -295,6 +295,10 @@ tr.tachada td { color: var(--tenue); }
   .caja-entrada .logo { width: 172px; margin: 0 0 14px 4px; }
   .caja-entrada .ambiente { margin: 0 0 14px 4px; max-width: calc(100% - 160px); white-space: normal; }
 }
+@media (max-width: 355px) { /* los celulares más angostos: que el bebé no tape el logo */
+  .kd-heroe.entrada-heroe { height: 96px; margin-top: -96px; }
+  .caja-entrada .logo { width: 142px; }
+}
 
 .encabezado { position: relative; background: linear-gradient(120deg, #BFE08F 0%, var(--verde) 45%, var(--verde-heroe) 100%);
   border-radius: 24px; padding: 28px 32px 46px; box-shadow: 0 18px 40px rgba(114, 190, 63, .25); }

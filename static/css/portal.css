@@ -103,3 +103,12 @@ a.dato { color: inherit; text-decoration: none; border: 0; }
   .dar-codigo-partes { flex-direction: column; align-items: stretch; }
   .dar-codigo-partes img { margin: 0 auto; }
 }
+
+/* Los celulares más angostos (320 px) */
+@media (max-width: 355px) {
+  .portal .encabezado { padding-left: 14px; }
+  .portal .encabezado:has(.kd-heroe) { padding-right: 96px; }
+  .portal .encabezado .kd-heroe { height: 80px; }
+  .portal .encabezado .antetitulo { font-size: .62rem; letter-spacing: .08em; white-space: nowrap; }
+  .portal .encabezado .pastilla { white-space: nowrap; font-size: .8rem; }
+}
