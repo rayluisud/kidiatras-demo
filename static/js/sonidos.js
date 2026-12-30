@@ -7,7 +7,7 @@
   raiz.classList.add("suena"); // con esto se ve el botón para apagarlos
 
   function encendidos() {
-    try { return localStorage.getItem(CLAVE) !== "no"; } catch (e) { return true; }
+    try { return localStorage.getItem(CLAVE) === "si"; } catch (e) { return false; } // apagados hasta que se elijan los nuevos
   }
 
   // ---------- Encender el audio ----------
