@@ -1,7 +1,7 @@
 /* Todo lo que se mueve: al cambiar de pantalla, al aparecer, al tocar y al terminar algo.
    Va aparte para poder ajustarlo o quitarlo sin tocar el diseño. Las ondas y el bebé siguen en app.css.
    No se apaga con «reducir movimiento» del equipo: con eso puesto en Windows no se vería nada de esto. Por eso todo es corto y de pocos puntos. */
-:root { --resorte: cubic-bezier(.34, 1.56, .64, 1); --suave: cubic-bezier(.2, .8, .2, 1); --cambio: .36s; } /* sonidos.js lee de aquí cuánto dura y cómo avanza cada cosa */
+:root { --resorte: cubic-bezier(.34, 1.56, .64, 1); --suave: cubic-bezier(.2, .8, .2, 1); --cambio: .36s; }
 
 /* ---------- De una pantalla a otra: con enlaces, static/js/pantallas.js; al mandar un formulario, el navegador (el permiso va dentro de cada página: EncabezadosSeguros) ----------
    Lo que está en las dos pantallas no se va ni vuelve a entrar: el menú, la franja verde, el bebé y el logo se quedan o se deslizan a su lugar nuevo.

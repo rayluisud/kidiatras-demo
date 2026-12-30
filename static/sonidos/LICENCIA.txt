@@ -1,0 +1,18 @@
+Sonidos de la app
+
+Son del juego «Material Design Sound Resources», de Google LLC.
+Origen: https://m2.material.io/design/sound/sound-resources.html
+Licencia: Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/deed.es
+
+Qué se les cambió: se les quitó el silencio del principio y del final, y se guardaron en MP3.
+Google no patrocina ni respalda esta app.
+
+der.mp3      navigation_forward-selection-minimal    cambiar de pantalla, hacia adelante
+izq.mp3      navigation_backward-selection-minimal   cambiar de pantalla, de regreso
+ida.mp3      navigation_forward-selection            voltear la Kidicard
+vuelta.mp3   navigation_backward-selection           regresarla al frente
+bien.mp3     hero_simple-celebration-03              se guardó
+mal.mp3      alert_error-01                          hay un error
+si.mp3       state-change_confirm-up                 encender algo
+no.mp3       state-change_confirm-down               apagar algo
