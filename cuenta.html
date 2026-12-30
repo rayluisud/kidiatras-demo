@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="static/css/portal.css">
     <script src="static/js/panel.js"></script>
   <script src="static/js/movimiento.js" data-en="dentro"></script>
+  <script src="static/js/sonidos.js"></script>
   <link rel="stylesheet" href="demostracion.css">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Kidiatras">
@@ -57,6 +58,11 @@
   <p class="tenue">Al cambiarla se cierra tu sesión en los demás equipos y en la app.</p>
   <a class="boton secundario sin-margen" href="cambiar.html">Cambiar contraseña</a>
 </div>
+<label class="tarjeta con-sonido">
+  <span class="burbuja-chica"><svg class="icono " aria-hidden="true"><use href="static/img/iconos.svg#sonido"></use></svg></span>
+  <span class="con-sonido-texto"><strong>Sonidos</strong><small>Al tocar botones y cambiar de pantalla</small></span>
+  <input type="checkbox" role="switch" class="encendido" data-sonidos checked>
+</label>
 </div>
 <form method="post" data-hace="salir" class="solo-celular salir-ancho"><button type="submit" class="secundario"><svg class="icono chico" aria-hidden="true"><use href="static/img/iconos.svg#salir"></use></svg>Salir</button></form>
     </main>

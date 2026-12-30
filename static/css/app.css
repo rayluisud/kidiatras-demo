@@ -113,6 +113,20 @@ label { display: block; font-weight: 700; margin: 14px 0 6px; }
 input:not([type=checkbox]):not([type=radio]), select, textarea { display: block; width: 100%; padding: 11px 14px; border: 1.5px solid var(--borde); border-radius: 12px; background: var(--blanco); font: inherit; color: var(--texto); }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 4px rgba(167, 209, 107, .3); }
 input[disabled] { background: var(--tinte-2); color: var(--tenue); }
+/* Encender o apagar los sonidos (js/sonidos.js). Sin JavaScript no hay sonidos, y no se ve */
+.con-sonido { display: none; }
+.suena .con-sonido { display: flex; align-items: center; gap: 14px; margin: 0; font-weight: 400; cursor: pointer; }
+.con-sonido .burbuja-chica { width: 42px; height: 42px; border-radius: 13px; background: var(--tinte); color: var(--verde-oscuro); display: grid; place-items: center; flex: none; }
+.con-sonido-texto { flex: 1; min-width: 0; }
+.con-sonido-texto strong { display: block; font-family: var(--titulos); font-size: 1.1rem; }
+.con-sonido-texto small { color: var(--tenue); font-size: .9rem; }
+.encendido { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 54px; height: 32px; margin: 0; border-radius: 999px; background: #C9D3BE; cursor: pointer; transition: background .25s; }
+.encendido::before { content: ""; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--blanco); box-shadow: 0 2px 6px rgba(38, 48, 42, .28); transition: transform .35s var(--resorte, ease); }
+.encendido:checked { background: var(--verde-heroe); }
+.encendido:checked::before { transform: translateX(22px); }
+.encendido:focus { box-shadow: none; }
+.encendido:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+.accesos + .con-sonido { margin-top: 16px; max-width: 560px; }
 .ayuda, .helptext { display: block; color: var(--tenue); font-size: .88rem; margin-top: 6px; }
 button, .boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; background: var(--verde); color: var(--texto); border: 0; border-radius: 12px; padding: 12px 22px; font: 800 1rem var(--titulos); cursor: pointer; text-decoration: none; }
 button:hover, .boton:hover { background: #98C55A; }

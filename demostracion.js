@@ -78,7 +78,7 @@
     if (forma.dataset.enviando) return;
     forma.dataset.enviando = "1";
     forma.classList.add("enviando");
-    setTimeout(function () { CONTESTA[forma.dataset.hace](forma); }, forma.dataset.hace === "salir" ? 0 : 420); // lo que tarda en contestar
+    setTimeout(function () { CONTESTA[forma.dataset.hace](forma); }, forma.dataset.hace === "salir" ? 140 : 420); // lo que tarda en contestar
   }, true);
   document.addEventListener("click", function (e) {
     var enlace = e.target.closest && e.target.closest("a[data-abre]"); // el botón del correo
