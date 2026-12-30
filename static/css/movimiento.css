@@ -137,21 +137,22 @@ form.enviando button[type=submit]::before { content: ""; flex: none; width: 1em;
 .voltear { position: relative; width: 100%; perspective: 1500px; animation: kd-tarjeta .7s var(--resorte) .05s backwards; }
 @keyframes kd-tarjeta { from { opacity: 0; transform: perspective(1200px) translateY(46px) rotateX(-28deg) scale(.86); } }
 .dar-vuelta { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-/* Dos movimientos que no se estorban: «rotate» la voltea y «transform» la inclina con el mouse. */
-.voltear-dentro { position: relative; transform-style: preserve-3d; rotate: y 0deg; transform: rotateX(calc(var(--rx, 0deg) * var(--lado, 1))) rotateY(var(--ry, 0deg));
-  transition: rotate .62s cubic-bezier(.3, .18, .22, 1.12), transform .2s ease-out, scale .2s var(--resorte); }
-.dar-vuelta:checked ~ .voltear-dentro { --lado: -1; rotate: y 180deg; }
+/* Cada lado gira por su cuenta y termina derecho: el que se ve queda plano, así ningún navegador tiene que adivinar cuál mira al frente.
+   La inclinación con el mouse va aparte, en la pieza que los lleva a los dos. */
+.voltear-dentro { position: relative; transition: transform .2s ease-out, scale .2s var(--resorte); }
+@media (hover: hover) { .voltear-dentro { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); } }
 .dar-vuelta:active ~ .voltear-dentro { scale: .97; }
 .dar-vuelta:focus-visible ~ .voltear-dentro { outline: 3px solid var(--azul); outline-offset: 5px; border-radius: 18px; }
-.cara-tarjeta { -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 18px; box-shadow: 0 22px 46px rgba(38, 48, 42, .24); }
-.cara-tarjeta + .cara-tarjeta { position: absolute; inset: 0; transform: rotateY(180deg); }
-/* Además, el lado que no toca se esconde a media vuelta: en algunos iPhone lo que se mueve adentro se alcanzaba a ver por atrás. */
-.cara-tarjeta { transition: visibility 0s .1s; }
-.cara-tarjeta + .cara-tarjeta { visibility: hidden; transition-delay: .2s; }
-.dar-vuelta:checked ~ .voltear-dentro .cara-tarjeta { visibility: hidden; transition-delay: .2s; }
-.dar-vuelta:checked ~ .voltear-dentro .cara-tarjeta + .cara-tarjeta { visibility: visible; transition-delay: .1s; }
-.voltear.recien .dar-vuelta:not(:checked) ~ .voltear-dentro { animation: kd-asoma 1.3s ease-in-out .9s; } /* se asoma una vez: se nota que tiene otro lado */
-@keyframes kd-asoma { 35% { rotate: y -26deg; } 65% { rotate: y 7deg; } }
+.cara-tarjeta { --giro: .62s cubic-bezier(.3, .18, .22, 1.12); transform: perspective(1500px) rotateY(0deg); transition: transform var(--giro), visibility 0s;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 18px; box-shadow: 0 22px 46px rgba(38, 48, 42, .24); }
+.cara-tarjeta + .cara-tarjeta { position: absolute; inset: 0; }
+/* El lado que entra se ve desde el principio; el que sale se esconde hasta que acaba la vuelta. */
+.cara-tarjeta + .cara-tarjeta, .dar-vuelta:checked ~ .voltear-dentro .cara-tarjeta:first-child { visibility: hidden; transition: transform var(--giro), visibility 0s .62s; }
+.cara-tarjeta + .cara-tarjeta { transform: perspective(1500px) rotateY(-180deg); }
+.dar-vuelta:checked ~ .voltear-dentro .cara-tarjeta:first-child { transform: perspective(1500px) rotateY(180deg); }
+.dar-vuelta:checked ~ .voltear-dentro .cara-tarjeta + .cara-tarjeta { transform: perspective(1500px) rotateY(0deg); visibility: visible; transition: transform var(--giro), visibility 0s; }
+.voltear.recien .dar-vuelta:not(:checked) ~ .voltear-dentro .cara-tarjeta:first-child { animation: kd-asoma 1.3s ease-in-out .9s; } /* se asoma una vez: se nota que tiene otro lado */
+@keyframes kd-asoma { 35% { transform: perspective(1500px) rotateY(-26deg); } 65% { transform: perspective(1500px) rotateY(7deg); } }
 .voltear .kc-ondas { left: -6%; width: 112%; animation: kd-mece 6s ease-in-out infinite alternate; }
 @keyframes kd-mece { from { transform: translateX(-4.5%); } to { transform: translateX(4.5%); } }
 .voltear .kc-heroe { animation: kd-vuela 3s ease-in-out infinite; }

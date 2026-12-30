@@ -279,6 +279,9 @@ tr.tachada td { color: var(--tenue); }
 @keyframes kd-flota { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
 
 .principal { position: relative; isolation: isolate; overflow-x: clip; }
+/* El contenido va aislado de las ondas. Sin esto, en Safari lo que termina de moverse encima de ellas (la Kidicard, los niños,
+   los avisos) se queda en blanco. Se revisa con web-demostracion/pruebas/safari.py. */
+.principal > main, .cabecera, .caja-entrada { isolation: isolate; }
 .principal::before, .entrada::before { content: ""; position: absolute; left: 0; top: 0; width: calc(100% + 1440px); height: 240px; z-index: -1; pointer-events: none;
   background: url("../img/ondas-cabecera.svg") repeat-x 0 0 / 1440px 70px, linear-gradient(180deg, #E4EFD4 0%, rgba(246, 248, 242, 0) 100%);
   animation: kd-ola 40s linear var(--reloj, 0s) infinite; }
